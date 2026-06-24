@@ -11,7 +11,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
 import { api } from '@renderer/api';
-import { SearchEngineForSettings, VLMProviderV2 } from '@main/store/types';
+import { SearchEngineForSettings, VLMProviderV2, Operator } from '@main/store/types';
 import { useSetting } from '@renderer/hooks/useSetting';
 import { Button } from '@renderer/components/ui/button';
 import {
@@ -52,6 +52,8 @@ const formSchema = z.object({
   vlmBaseUrl: z.string().url(),
   vlmApiKey: z.string().min(1),
   vlmModelName: z.string().min(1),
+  operator: z.nativeEnum(Operator),
+  remoteDesktopUrl: z.string().optional(),
   maxLoopCount: z.number().min(25).max(200),
   loopIntervalInMs: z.number().min(0).max(3000),
   searchEngineForBrowser: z.nativeEnum(SearchEngineForSettings),
@@ -122,6 +124,8 @@ export default function Settings() {
       vlmBaseUrl: '',
       vlmApiKey: '',
       vlmModelName: '',
+      operator: Operator.LocalComputer,
+      remoteDesktopUrl: '',
       maxLoopCount: 100,
       loopIntervalInMs: 1000,
       reportStorageBaseUrl: '',
@@ -138,6 +142,8 @@ export default function Settings() {
         vlmBaseUrl: settings.vlmBaseUrl,
         vlmApiKey: settings.vlmApiKey,
         vlmModelName: settings.vlmModelName,
+        operator: settings.operator,
+        remoteDesktopUrl: settings.remoteDesktopUrl,
         maxLoopCount: settings.maxLoopCount,
         loopIntervalInMs: settings.loopIntervalInMs,
         searchEngineForBrowser: settings.searchEngineForBrowser,
@@ -395,6 +401,49 @@ export default function Settings() {
                 className="space-y-6 pt-6 ml-1 mr-4"
               >
                 <h2 className="text-lg font-medium">{SECTIONS.chat}</h2>
+                <FormField
+                  control={form.control}
+                  name="operator"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Operator</FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        value={field.value}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select operator" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {Object.values(Operator).map((op) => (
+                            <SelectItem key={op} value={op}>
+                              {op}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                {form.watch('operator') === Operator.RemoteDesktop && (
+                  <FormField
+                    control={form.control}
+                    name="remoteDesktopUrl"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Remote Desktop URL</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="https://xxx.trycloudflare.com or 192.168.1.100:5800"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
                 <FormField
                   control={form.control}
                   name="maxLoopCount"

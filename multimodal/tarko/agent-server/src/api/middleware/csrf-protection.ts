@@ -50,8 +50,15 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
  * Validates X-CSRF-Token header on mutation requests (POST/PUT/DELETE).
  * Safe methods (GET/HEAD/OPTIONS) are allowed through.
  */
+const OPENAI_PATHS = ['/v1/chat/completions', '/v1/completions', '/v1/models', '/v1/embeddings'];
+
 export function csrfProtectionMiddleware(req: Request, res: Response, next: NextFunction): void {
   if (SAFE_METHODS.has(req.method)) {
+    next();
+    return;
+  }
+
+  if (OPENAI_PATHS.some((p) => req.path.startsWith(p))) {
     next();
     return;
   }

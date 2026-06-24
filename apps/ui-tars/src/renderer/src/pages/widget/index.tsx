@@ -11,6 +11,7 @@ import {
   Square,
   Loader,
   MousePointerClick,
+  Cast,
 } from 'lucide-react';
 import { ActionIconMap } from '@renderer/const/actions';
 import { useSetting } from '@renderer/hooks/useSetting';
@@ -44,6 +45,8 @@ const getOperatorIcon = (type: string) => {
       return <Monitor className="h-3 w-3 mr-1.5" />;
     case 'browser':
       return <Globe className="h-3 w-3 mr-1.5" />;
+    case 'Remote Desktop Agent':
+      return <Cast className="h-3 w-3 mr-1.5" />;
     default:
       return <Monitor className="h-3 w-3 mr-1.5" />;
   }
@@ -55,6 +58,8 @@ const getOperatorLabel = (type: string) => {
       return 'Computer';
     case 'browser':
       return 'Browser';
+    case 'Remote Desktop Agent':
+      return 'Remote';
     default:
       return 'Computer';
   }

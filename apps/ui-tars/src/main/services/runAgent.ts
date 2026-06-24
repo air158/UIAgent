@@ -102,7 +102,8 @@ export const runAgent = async (
     );
 
     if (
-      settings.operator === Operator.LocalComputer &&
+      (settings.operator === Operator.LocalComputer ||
+        settings.operator === Operator.RemoteDesktop) &&
       predictionParsed?.length &&
       screenshotContext?.size &&
       !abortController?.signal?.aborted
@@ -159,6 +160,12 @@ export const runAgent = async (
     case Operator.RemoteBrowser:
       operator = await createRemoteBrowserOperator();
       operatorType = 'browser';
+      break;
+    case Operator.RemoteDesktop:
+      operator = await RemoteComputerOperator.createWithDesktop(
+        settings.remoteDesktopUrl || '',
+      );
+      operatorType = 'computer';
       break;
     default:
       break;

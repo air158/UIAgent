@@ -23,6 +23,7 @@ export const PresetSchema = z.object({
 
   // Chat Settings
   operator: z.nativeEnum(Operator),
+  remoteDesktopUrl: z.string().optional(),
   language: z.enum(['zh', 'en']).optional(),
   screenshotScale: z.number().min(0.1).max(1).optional(),
   maxLoopCount: z.number().min(25).max(200).optional(),

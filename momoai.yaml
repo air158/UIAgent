@@ -1,0 +1,6 @@
+vlmBaseUrl: "https://momoai.pro/v1"
+vlmApiKey: "momo_lEi85ywsusjVk8GOqRKlLH0by1PF8nEjTZbPeK1EtUvpUMIh7VB21vEpdBp0GLrW"
+vlmModelName: "momo_240"
+vlmProvider: ""
+maxLoopCount: 100
+language: "zh"

@@ -8,3 +8,4 @@ export { createSessionRoutes } from './sessions';
 export { createShareRoutes } from './share';
 export { createSystemRoutes } from './system';
 export { createCsrfRoutes } from './csrf';
+export { createOpenAIRoutes } from './openai';

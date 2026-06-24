@@ -28,6 +28,7 @@ import {
   createShareRoutes,
   createSystemRoutes,
   createCsrfRoutes,
+  createOpenAIRoutes,
 } from './routes';
 import { createUserConfigRoutes } from './routes/user';
 import { HookManager, BuiltInPriorities, type HookRegistrationOptions } from './hooks';
@@ -172,6 +173,7 @@ export class AgentServer<T extends AgentAppConfig = AgentAppConfig> {
     this.app.route('/', createSessionRoutes());
     this.app.route('/', createShareRoutes());
     this.app.route('/', createSystemRoutes());
+    this.app.route('/', createOpenAIRoutes());
 
     // Register user config routes for multi-tenant mode
     if (this.isMultiTenant()) {

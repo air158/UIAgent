@@ -9,7 +9,11 @@ import * as env from '@main/env';
 export const getScreenSize = () => {
   const primaryDisplay = screen.getPrimaryDisplay();
 
-  const logicalSize = primaryDisplay.size; // Logical = Physical / scaleX
+  const logicalBounds = primaryDisplay.bounds;
+  const logicalSize = {
+    width: logicalBounds.width,
+    height: logicalBounds.height,
+  }; // Logical = Physical / scaleX
   // Mac retina display scaleFactor = 1
   const scaleFactor = env.isMacOS ? 1 : primaryDisplay.scaleFactor;
 
@@ -22,6 +26,8 @@ export const getScreenSize = () => {
     id: primaryDisplay.id,
     physicalSize,
     logicalSize,
+    logicalBounds,
+    workArea: primaryDisplay.workArea,
     scaleFactor,
   };
 };

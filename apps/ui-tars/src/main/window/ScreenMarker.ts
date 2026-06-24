@@ -19,6 +19,7 @@ import { setOfMarksOverlays } from '@main/shared/setOfMarks';
 import path from 'path';
 import MenuBuilder from '../menu';
 import { windowManager } from '../services/windowManager';
+import { getScreenSize } from '@main/utils/screen';
 
 let appUpdater;
 
@@ -42,14 +43,14 @@ class ScreenMarker {
       return;
     }
 
-    const primaryDisplay = screen.getPrimaryDisplay();
-    const { width: screenWidth, height: screenHeight } = primaryDisplay.size;
+    const { logicalBounds } = getScreenSize();
+    const { width: screenWidth, height: screenHeight } = logicalBounds;
 
     this.screenWaterFlow = new BrowserWindow({
       width: screenWidth,
       height: screenHeight,
-      x: 0,
-      y: 0,
+      x: logicalBounds.x,
+      y: logicalBounds.y,
       transparent: true,
       frame: false,
       alwaysOnTop: true,
@@ -145,7 +146,7 @@ class ScreenMarker {
     }
 
     const primaryDisplay = screen.getPrimaryDisplay();
-    const { width: screenWidth, height: screenHeight } = primaryDisplay.size;
+    const { workArea } = primaryDisplay;
 
     this.widgetWindow = new BrowserWindow({
       width: 400,
@@ -168,8 +169,8 @@ class ScreenMarker {
     this.widgetWindow.setFocusable(false);
     this.widgetWindow.setContentProtection(true); // not show for vlm model
     this.widgetWindow.setPosition(
-      Math.floor(screenWidth - 400 - 32),
-      Math.floor(screenHeight - 400 - 32 - 64),
+      Math.floor(workArea.x + workArea.width - 400 - 32),
+      Math.floor(workArea.y + workArea.height - 400 - 32),
     );
 
     if (!app.isPackaged && env.rendererUrl) {
@@ -206,6 +207,7 @@ class ScreenMarker {
     });
 
     const { scaleFactor = 1 } = screenshotContext;
+    const { logicalBounds } = getScreenSize();
 
     // loop predictions
     for (let i = 0; i < overlays.length; i++) {
@@ -227,11 +229,15 @@ class ScreenMarker {
           paintWhenInitiallyHidden: true,
           type: 'panel',
           webPreferences: { nodeIntegration: true, contextIsolation: false },
-          ...(overlay.xPos &&
-            overlay.yPos && {
+          ...(overlay.xPos != null &&
+            overlay.yPos != null && {
               // logical pixels
-              x: (overlay.xPos + overlay.offsetX) * scaleFactor,
-              y: (overlay.yPos + overlay.offsetY) * scaleFactor,
+              x:
+                logicalBounds.x +
+                Math.round((overlay.xPos + overlay.offsetX) / scaleFactor),
+              y:
+                logicalBounds.y +
+                Math.round((overlay.yPos + overlay.offsetY) / scaleFactor),
             }),
         });
 
@@ -253,7 +259,7 @@ class ScreenMarker {
         //   });
         // }
 
-        if (overlay.xPos && overlay.yPos) {
+        if (overlay.xPos != null && overlay.yPos != null) {
           this.lastShowPredictionMarkerPos = {
             xPos: overlay.xPos,
             yPos: overlay.yPos,

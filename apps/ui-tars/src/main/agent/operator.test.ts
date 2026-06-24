@@ -39,15 +39,16 @@ describe('NutJSElectronOperator', () => {
     it('should capture screenshot successfully', async () => {
       const mockDisplay = {
         id: '1',
-        size: { width: 1920, height: 1080 },
+        size: { width: 1920, height: 1040 },
+        bounds: { x: 0, y: 0, width: 1920, height: 1080 },
+        workArea: { x: 0, y: 24, width: 1920, height: 1016 },
         scaleFactor: 1,
       };
       const mockSource = {
         display_id: '1',
         thumbnail: {
-          toPNG: () => Buffer.from('mock-image'),
           resize: () => ({
-            toPNG: () => Buffer.from('mock-image'),
+            toJPEG: () => Buffer.from('mock-image'),
           }),
         },
       };

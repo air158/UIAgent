@@ -30,6 +30,7 @@ import { registerSettingsHandlers } from './services/settings';
 import { sanitizeState } from './utils/sanitizeState';
 import { windowManager } from './services/windowManager';
 import { checkBrowserAvailability } from './services/browserCheck';
+import { startOpenAIServer } from './server/openai-server';
 
 const { isProd } = env;
 
@@ -97,6 +98,14 @@ const initializeApp = async () => {
 
   logger.info('createMainWindow');
   let mainWindow = createMainWindow();
+
+  if (!env.isE2eTest) {
+    try {
+      startOpenAIServer();
+    } catch (error) {
+      logger.error('Failed to start OpenAI server:', error);
+    }
+  }
 
   session.defaultSession.setDisplayMediaRequestHandler(
     (_request, callback) => {

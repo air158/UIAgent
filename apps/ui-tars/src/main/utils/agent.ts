@@ -66,6 +66,8 @@ export const beforeAgentRun = async (operator: Operator) => {
       break;
     case Operator.RemoteBrowser:
       break;
+    case Operator.RemoteDesktop:
+      break;
     case Operator.LocalComputer:
       showWidgetWindow();
       showScreenWaterFlow();
@@ -85,6 +87,8 @@ export const afterAgentRun = (operator: Operator) => {
     case Operator.RemoteComputer:
       break;
     case Operator.RemoteBrowser:
+      break;
+    case Operator.RemoteDesktop:
       break;
     case Operator.LocalComputer:
       hideWidgetWindow();

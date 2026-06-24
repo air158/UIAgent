@@ -24,7 +24,7 @@ import { ScrollArea } from '@renderer/components/ui/scroll-area';
 
 import { VLMSettings } from './category/vlm';
 import { ChatSettings } from './category/chat';
-import { LocalBrowserSettings } from './category/localBrowser';
+import { OperatorSettings } from './category/operator';
 import { ReportSettings } from './category/report';
 import { GeneralSettings } from './category/general';
 
@@ -111,13 +111,10 @@ export const GlobalSettings = () => {
             <TabsContent value="operator" className="mt-0 flex-1">
               <ScrollArea className="h-[calc(80vh-48px)]">
                 <h2 className="text-xl font-semibold mb-3">
-                  Local Operator Settings
+                  Operator Settings
                 </h2>
                 <Separator className="mb-4" />
-                <h3 className="text-lg font-semibold mt-5 mb-3">
-                  Local Browser Operator
-                </h3>
-                <LocalBrowserSettings />
+                <OperatorSettings />
               </ScrollArea>
             </TabsContent>
             <TabsContent value="report" className="mt-0">

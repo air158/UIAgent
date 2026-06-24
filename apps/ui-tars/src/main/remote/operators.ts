@@ -18,6 +18,7 @@ import { sleep } from '@ui-tars/shared/utils';
 import { BaseRemoteComputer } from './shared';
 import { ProxyClient, RemoteComputer, SandboxInfo } from './proxyClient';
 import { SubsRemoteComputer } from './subscriptionClient';
+import { RemoteDesktopComputer } from './desktopAgent';
 
 export class RemoteComputerOperator extends Operator {
   static MANUAL = {
@@ -59,10 +60,29 @@ export class RemoteComputerOperator extends Operator {
     return this.currentInstance;
   }
 
-  private remoteComputer: BaseRemoteComputer;
+  public static async createWithDesktop(
+    host: string,
+    port = 5800,
+  ): Promise<RemoteComputerOperator> {
+    const desktop = new RemoteDesktopComputer(host, port);
+    const healthy = await desktop.healthCheck();
+    if (!healthy) {
+      throw new Error(
+        `[RemoteComputerOperator] Cannot connect to remote desktop agent at ${host}:${port}`,
+      );
+    }
+    logger.info(
+      `[RemoteComputerOperator] Connected to remote desktop agent at ${host}:${port}`,
+    );
+    this.currentInstance = new RemoteComputerOperator('desktop', null, null);
+    this.currentInstance.remoteComputer = desktop;
+    return this.currentInstance;
+  }
+
+  private remoteComputer!: BaseRemoteComputer;
 
   private constructor(
-    mode: 'free' | 'subscription',
+    mode: 'free' | 'subscription' | 'desktop',
     sandboxInfo: SandboxInfo | null,
     sandboxEip: string | null,
   ) {
@@ -74,6 +94,9 @@ export class RemoteComputerOperator extends Operator {
     if (mode === 'subscription' && sandboxEip) {
       this.remoteComputer = new SubsRemoteComputer(sandboxEip);
       return;
+    }
+    if (mode === 'desktop') {
+      return; // remoteComputer set in createWithDesktop
     }
     throw new Error('Invalid mode or parameters');
   }
